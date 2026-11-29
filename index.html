@@ -3,7 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AITA Rank Finder</title>
+<title>Vctra — India's junior tennis rankings</title>
+<meta name="description" content="Free live AITA junior tennis rankings. Look up your national rank, compare two players head-to-head, and track your best-ever position.">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Vctra — India's junior tennis rankings">
+<meta property="og:description" content="Free live AITA junior rankings. Built by a U-14 player, for everyone.">
+<meta property="og:image" content="https://vctra.vercel.app/social-1200x630.png">
+<meta property="og:url" content="https://vctra.vercel.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
@@ -112,6 +123,7 @@
       url('grass.jpg');
     background-size: auto, auto, auto, 320px 320px;
     background-repeat: no-repeat, repeat, no-repeat, repeat;
+    background-attachment: scroll;
   }
   :root[data-theme="neon"]{
     --bg:#08080c; --bg-edge:#000000; --panel:#101016; --panel-alt:#17171f;
@@ -146,6 +158,96 @@
   :root[data-theme="neon"] .hit .rank{ text-shadow: 0 0 18px rgba(182,255,59,0.55); }
   :root[data-theme="neon"] button:not(.tp){ box-shadow: 0 0 20px rgba(122,204,31,0.35); }
   :root[data-theme="neon"] .tab.active{ box-shadow: 0 -6px 22px rgba(0,0,0,0.5), inset 0 3px 0 var(--gold); }
+
+  /* ===== neon night, turned up ===== */
+  @keyframes nnPulse{ 0%,100%{ opacity:.55 } 50%{ opacity:1 } }
+  @keyframes nnSweep{ 0%{ transform:translateX(-120%) skewX(-18deg) } 100%{ transform:translateX(320%) skewX(-18deg) } }
+  @keyframes nnFlicker{
+    0%,100%{ opacity:1 } 41%{ opacity:1 } 42%{ opacity:.35 } 43%{ opacity:1 }
+    61%{ opacity:1 } 62%{ opacity:.5 } 63%{ opacity:1 } 64%{ opacity:.8 } 65%{ opacity:1 }
+  }
+  @keyframes nnDrift{ 0%{ background-position:0 0 } 100%{ background-position:0 -620px } }
+  @keyframes nnHue{ 0%,100%{ box-shadow:0 0 22px rgba(182,255,59,.40), inset 0 0 0 1px rgba(182,255,59,.34) }
+                    50%{ box-shadow:0 0 26px rgba(38,217,255,.40), inset 0 0 0 1px rgba(38,217,255,.34) } }
+
+  /* a synthwave floor receding under the content */
+  :root[data-theme="neon"] body::before{
+    content:''; position:fixed; left:0; right:0; bottom:0; height:46vh; pointer-events:none; z-index:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(38,217,255,.26) 0 1px, transparent 1px 7%),
+      repeating-linear-gradient(0deg,  rgba(182,255,59,.22) 0 1px, transparent 1px 52px);
+    transform:perspective(420px) rotateX(74deg); transform-origin:bottom center;
+    animation:nnDrift 7s linear infinite;
+    mask-image:linear-gradient(180deg, transparent 0%, #000 55%);
+    -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 55%);
+  }
+  :root[data-theme="neon"] main, :root[data-theme="neon"] header{ position:relative; z-index:1; }
+
+  /* light sweeping across the header, like a floodlight passing */
+  :root[data-theme="neon"] header::before{
+    content:''; position:absolute; top:0; bottom:0; width:26%; pointer-events:none;
+    background:linear-gradient(90deg, transparent, rgba(182,255,59,.16), rgba(38,217,255,.16), transparent);
+    animation:nnSweep 6.5s ease-in-out infinite;
+  }
+
+  /* the sign buzzes */
+  :root[data-theme="neon"] .hero-kicker{
+    color:#d8ff8f; text-shadow:0 0 6px rgba(182,255,59,.9), 0 0 20px rgba(182,255,59,.55);
+    animation:nnFlicker 7s steps(1,end) infinite;
+  }
+  :root[data-theme="neon"] header p{ text-shadow:0 0 14px rgba(38,217,255,.35); }
+  :root[data-theme="neon"] .hero-ball{
+    filter:drop-shadow(0 0 10px rgba(182,255,59,.85)) drop-shadow(0 0 26px rgba(38,217,255,.5));
+    animation:nnPulse 2.8s ease-in-out infinite;
+  }
+
+  /* cards outlined in neon, breathing between lime and cyan */
+  :root[data-theme="neon"] .card{ animation:nnHue 5.5s ease-in-out infinite; border-color:rgba(38,217,255,.22); }
+  :root[data-theme="neon"] .hit{
+    background:linear-gradient(90deg, rgba(182,255,59,.10), rgba(38,217,255,.05) 60%, transparent);
+    border-left-color:var(--gold);
+    box-shadow:-4px 0 20px rgba(182,255,59,.45), inset 0 0 30px rgba(38,217,255,.08);
+  }
+  :root[data-theme="neon"] .hit .rank{
+    color:#ccff6e;
+    text-shadow:0 0 10px rgba(182,255,59,.95), 0 0 34px rgba(182,255,59,.6), 0 0 60px rgba(38,217,255,.35);
+    animation:nnPulse 3.4s ease-in-out infinite;
+  }
+  :root[data-theme="neon"] .preview strong{ color:#cfff7a; text-shadow:0 0 12px rgba(182,255,59,.6); }
+  :root[data-theme="neon"] .preview{ box-shadow:inset 0 0 40px rgba(38,217,255,.07); }
+
+  /* controls glow, and glow harder when you touch them */
+  :root[data-theme="neon"] button:not(.tp){
+    background:linear-gradient(90deg,#7acc1f,#9be034);
+    box-shadow:0 0 18px rgba(122,204,31,.55), 0 0 44px rgba(122,204,31,.22);
+    transition:box-shadow .25s ease, filter .25s ease;
+  }
+  :root[data-theme="neon"] button:not(.tp):hover{
+    box-shadow:0 0 26px rgba(182,255,59,.9), 0 0 70px rgba(38,217,255,.4); filter:brightness(1.08);
+  }
+  :root[data-theme="neon"] input, :root[data-theme="neon"] select{
+    border-color:rgba(38,217,255,.35); box-shadow:inset 0 0 18px rgba(38,217,255,.07);
+  }
+  :root[data-theme="neon"] input:focus, :root[data-theme="neon"] select:focus{
+    border-color:var(--gold); box-shadow:0 0 0 2px rgba(182,255,59,.25), inset 0 0 22px rgba(182,255,59,.10);
+  }
+  :root[data-theme="neon"] .tab{ transition:color .2s ease, text-shadow .2s ease; }
+  :root[data-theme="neon"] .tab:hover{ color:#d8ff8f; text-shadow:0 0 12px rgba(182,255,59,.7); }
+  :root[data-theme="neon"] .tab.active{
+    color:#ccff6e; text-shadow:0 0 12px rgba(182,255,59,.8);
+    box-shadow:0 -6px 26px rgba(182,255,59,.22), inset 0 3px 0 var(--gold);
+  }
+  :root[data-theme="neon"] table.hist tr.hist-here td{ color:#ccff6e; text-shadow:0 0 10px rgba(182,255,59,.6); }
+  :root[data-theme="neon"] .style-name{ text-shadow:0 0 16px rgba(182,255,59,.7); }
+
+  @media (prefers-reduced-motion: reduce){
+    :root[data-theme="neon"] body::before,
+    :root[data-theme="neon"] header::before,
+    :root[data-theme="neon"] .hero-kicker,
+    :root[data-theme="neon"] .hero-ball,
+    :root[data-theme="neon"] .card,
+    :root[data-theme="neon"] .hit .rank{ animation:none; }
+  }
   /* default Hard Court: cream court lines and a yellow ball in the header */
   header{ position:relative; overflow:hidden; }
   :root:not([data-theme]) header{
@@ -156,11 +258,19 @@
   }
   /* deep green "grass" glow at the bottom of the page */
   :root:not([data-theme]) body{
-    background-color:#071536;
-    /* green runs along the bottom of the PAGE, not a fixed line across the screen */
-    background-image: linear-gradient(180deg, transparent 0 calc(100% - 340px), #07492a calc(100% - 340px) 100%);
+    /* a US Open court: blue playing surface down the middle, green surround
+       either side, cream lines where the two meet. Scrolls with the page. */
+    background-color:#0a5e33;
+    background-image:
+      linear-gradient(90deg,
+        transparent 0 calc(50% - 498px),
+        #ebe5d9    calc(50% - 498px) calc(50% - 492px),
+        #0b2552    calc(50% - 492px) calc(50% + 492px),
+        #ebe5d9    calc(50% + 492px) calc(50% + 498px),
+        transparent calc(50% + 498px));
     background-repeat:no-repeat;
     background-size:100% 100%;
+    background-attachment:scroll;
   }
   :root:not([data-theme]) header::after{
     content:''; position:absolute; top:26px; right:calc(5.5% + 26px); width:15px; height:15px; border-radius:50%;
@@ -175,6 +285,9 @@
   header{ padding-left:max(1.5rem,9%) !important; padding-right:max(1.5rem,9%) !important; }
   header p{ font-size:1.1rem; margin-top:0.4rem; }
   .hero-ball{ width:46px; height:46px; display:block; margin:0.2rem auto 0.5rem; filter:drop-shadow(0 4px 6px rgba(0,0,0,0.45)); }
+  /* the real logo replaces the plain ball: keeps its own aspect ratio */
+  .hero-logo{ width:auto; height:164px; max-width:86vw; object-fit:contain; margin:0.4rem auto 0.7rem; }
+  @media (max-width:560px){ .hero-logo{ height:124px; } }
   header::after{ display:none !important; }
   .hero-kicker{ font-family:var(--font-head); text-transform:uppercase; letter-spacing:0.25em; font-size:1.15rem; font-weight:600; color:var(--sub); opacity:0.9; margin-bottom:0.2rem; }
   .hero-title{ font-family:var(--font-head); text-transform:uppercase; font-weight:800; font-size:clamp(3rem, 11vw, 5.2rem); line-height:0.95; letter-spacing:0.02em; color:var(--head-ink); }
@@ -339,6 +452,17 @@
   .ab-msg.good{ color:var(--gold); }
   .ab-msg.bad{ color:var(--danger); }
   @media (max-width:420px){ .ab-form{ flex-direction:column; } .ab-go{ width:100%; } }
+  @media (max-width:1100px){
+    :root:not([data-theme]) body{
+      background-image:
+        linear-gradient(90deg,
+          transparent 0 4.5%,
+          #ebe5d9    4.5% 5.2%,
+          #0b2552    5.2% 94.8%,
+          #ebe5d9    94.8% 95.5%,
+          transparent 95.5%);
+    }
+  }
   .quiz-result .blend{ font-size:0.95rem; opacity:0.85; margin-top:0.6rem; }
   .ps-brief{ text-align:left; margin-top:1.4rem; border-top:1px solid var(--line); padding-top:1rem; }
   .ps-brief .row{ margin-bottom:0.9rem; }
@@ -366,7 +490,7 @@ table.hist tr.hist-here td{color:var(--gold);font-weight:bold;}
 </head>
 <body>
 <header>
-  <svg class="hero-ball" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="bg1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff7b0"/><stop offset=".55" stop-color="#ffd21f"/><stop offset="1" stop-color="#d1a800"/></radialGradient></defs><circle cx="24" cy="24" r="22" fill="url(#bg1)"/><path d="M6 12c10 4 14 12 12 24M42 36c-10-4-14-12-12-24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/></svg>
+  <img class="hero-ball hero-logo" src="vctra-logo.png" alt="Vctra" width="838" height="941">
   <div class="hero-kicker">India's junior tennis rankings</div>
   <p>Enter your AITA registration number to find your national junior ranking, or compare two players head-to-head.</p>
   <div class="theme-picker" id="theme-picker" aria-label="Colour scheme"></div>
